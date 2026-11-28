@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodLog</title>
+<meta name="description" content="FloodLog keeps property flood protection working: a short yearly check, crew visits when something needs fixing, and a record that stays with your home.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/*
+VOICE: calm and practical; plain English for homeowners.
+IDEA: a home's service logbook, like a boiler or MOT record: yearly checks, clear grades, a record that stays with the house.
+PICTURE: a house with its flood barrier fitted and the water held back at the door, the logo's wave across the bottom.
+COLOUR and TYPE: the logo's navy #0F2A47 and blue #0A8ACB on white, light blue tint for alternate bands; Montserrat (the wordmark) + DM Sans.
+LAYOUT: five hash-routed pages under one header; full-width bands, content to 1240px; columns stack below 900px.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0a1524);--ink:light-dark(#10233a,#e6eef7);--muted:light-dark(#4a5b70,#a9b8ca);
+--navy:light-dark(#0f2a47,#0c2240);--blue:#0a8acb;--link:light-dark(#0b6da6,#63bdf0);
+--btn:#0b70ae;--btn-h:#0a5d91;--tint:light-dark(#eaf4fb,#10233a);--card:light-dark(#fff,#0f1e33);--line:light-dark(#d5e4f0,#22384f);
+--focus:light-dark(#0b6da6,#9fd6f7);
+--ok:light-dark(#17693f,#86dfb0);--ok-bg:light-dark(#e1f3e8,#103325);
+--warn:light-dark(#7a4b00,#ffcf7a);--warn-bg:light-dark(#fff0d4,#3a2a08);
+--bad:light-dark(#a4231b,#ff9c94);--bad-bg:light-dark(#fce3e0,#3d1513);
+--far:light-dark(#1b3d63,#123056);--house:light-dark(#fff,#d9e6f2);--shade:light-dark(#cfe2f2,#9fb9d1);--roof:light-dark(#0a8acb,#0a74ad);
+--door:light-dark(#0f2a47,#0b1d33);--glass:light-dark(#bfe1f6,#8cc4e8);--frame:light-dark(#10233a,#0a1626);--cloud:light-dark(#173659,#102a49);
+--head:Montserrat,"Arial Black",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:0}
+p{margin:0 0 1em}.lead{font-size:20px;line-height:1.5}
+small,.small{font-size:14px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.tint{background:var(--tint)}
+.head-band{background:var(--tint);padding-block:clamp(40px,6vw,80px) clamp(32px,4vw,56px)}
+.head-band .lead{max-width:40rem}
+.grid2{display:grid;gap:clamp(28px,4vw,64px)}
+.cards{display:grid;gap:36px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{padding:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ibox{width:48px;height:48px;border-radius:14px;background:var(--tint);color:var(--link);display:grid;place-items:center;flex:none}
+.card .ibox{margin-bottom:14px}
+.tint .ibox{background:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:12px;border:2px solid transparent;font:700 17px/1.2 var(--body);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--btn);color:#fff}.btn.primary:hover{background:var(--btn-h)}
+.btn.light{background:#fff;color:#0f2a47}.btn.light:hover{background:#eaf4fb}
+.btn.ghost{color:inherit;background:transparent;padding-inline:6px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.btn.small.ghost{background:var(--tint);color:var(--link);text-decoration:none;padding-inline:14px}
+.btn.small{min-height:44px;padding:8px 14px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font:700 14px/1.25 var(--body);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok);background:var(--ok-bg)}.warn{color:var(--warn);background:var(--warn-bg)}.bad{color:var(--bad);background:var(--bad-bg)}.none{color:var(--muted);background:var(--tint)}
+ul.ticks{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:10px}
+ul.ticks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px}
+ul.ticks .ico{color:var(--blue);margin-top:2px}
+/* header */
+.top{background:var(--bg);border-bottom:1px solid var(--line);z-index:30}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 var(--head);letter-spacing:-.02em;color:#0f2a47}
+.brand .mk{width:44px;height:44px;border-radius:12px;background:#fff;padding:3px;display:grid;place-items:center}
+.brand .mk img{width:100%;height:100%;object-fit:contain}
+.brand .w1{color:var(--wm1,#0f2a47)}.brand .w2{color:#0a8acb}
+.nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.nav a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--tint)}
+.nav a[aria-current=page]{background:var(--tint);color:var(--link);font-weight:700}
+.nav a.cta{background:var(--btn);color:#fff;font-weight:700}.nav a.cta:hover{background:var(--btn-h)}
+.nav a.cta[aria-current=page]{background:var(--btn-h)}
+@media(min-width:780px){.top{position:sticky;top:0}.nav{width:auto;margin-left:auto}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--wm1:#fff}}
+:root[data-theme=dark]{--wm1:#fff}
+/* hero */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.hero-copy{position:relative;z-index:1;padding-block:44px 8px}
+.hero h1{max-width:13em}
+.hero .lead{max-width:31rem;color:#e3eef8}
+.hero .note{color:#cfe2f2;font-size:15px;margin:0}
+.scene{display:block;width:100%;height:clamp(230px,44vw,340px)}
+.scene .far{fill:var(--far)}.scene .cl{fill:var(--cloud)}.scene .house{fill:var(--house)}.scene .shade{fill:var(--shade)}.scene .roof{fill:var(--roof)}
+.scene .door{fill:var(--door)}.scene .glass{fill:var(--glass)}.scene .frame{fill:var(--frame)}.scene .barrier{fill:#eef4f9;stroke:var(--frame);stroke-width:3}
+.scene .bars{stroke:#fff;stroke-width:4}.scene .courses{stroke:var(--shade);stroke-width:2;opacity:.55}.scene .edge{stroke:#7fd0f5;stroke-width:5;stroke-linecap:round;fill:none}
+.scene .w2{fill:#1a5d94}.scene .w1{fill:#0a8acb}.scene .crest{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.75}
+@media(min-width:900px){
+ .hero{display:block;min-height:clamp(560px,47vw,660px)}
+ .scene{position:absolute;inset:0;height:100%}
+ .hero-copy{padding-block:clamp(56px,7vw,104px) 56px}
+ .hero-copy>*{max-width:min(31rem,44vw)}
+}
+/* logbook */
+.logbook{margin:0;background:var(--card);border-radius:18px;padding:24px;box-shadow:0 1px 3px rgb(15 42 71/.1),0 22px 48px -22px rgb(15 42 71/.5)}
+.lb-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.lb-head img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:2px}
+.lb-head b{display:block;font:800 19px/1.2 var(--head)}
+.lb-head span{font-size:14px;color:var(--muted)}
+.lb{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.lb .when{font-weight:700;color:var(--muted);font-size:14px;padding-top:2px}
+.lb b{display:block}.lb p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.logbook figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+@media(max-width:460px){.lb li{grid-template-columns:54px minmax(0,1fr)}.lb .pill{grid-column:2;justify-self:start}}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+.steps h3{margin-bottom:.25em}.steps p{margin:0;color:var(--muted)}
+/* cycle */
+.cycle{display:grid;gap:28px;margin-top:30px}
+.cycle .tag{justify-self:start;margin:0;background:var(--btn);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:15px}
+.step{position:relative}
+.step b{display:block;font:700 18px/1.25 var(--head)}.step span{display:block;color:var(--muted);font-size:16px;line-height:1.45;margin-top:4px}
+.step.gap b{color:var(--bad)}
+.step:not(:nth-child(6))::after{content:"";position:absolute;left:2px;bottom:-19px;border:6px solid transparent;border-top:8px solid var(--muted);border-bottom:0}
+.cycle .back{display:none}.cycle .note{margin:6px 0 0;color:var(--muted)}
+@media(max-width:899px){.cycle>*{order:5}.cycle .step{order:1}.cycle .tag{order:2;margin-top:6px}.cycle .step.gap{order:3}}
+@media(min-width:900px){
+ .cycle{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:40px;row-gap:18px}
+ .cycle .tag{grid-column:4/6;grid-row:1;justify-self:stretch;text-align:center}
+ .step{grid-row:2}
+ .step:not(:nth-child(6))::after{left:auto;right:-26px;bottom:auto;top:6px;border:7px solid transparent;border-left:10px solid var(--muted);border-right:0}
+ .cycle .back{display:block;grid-column:1/-1;grid-row:3;height:30px;margin:0 9%;border:2px solid var(--bad);border-top:0;border-radius:0 0 22px 22px;position:relative}
+ .cycle .back::before{content:"";position:absolute;left:-7px;top:-12px;border:6px solid transparent;border-bottom:12px solid var(--bad);border-top:0}
+ .cycle .note{grid-column:1/-1;grid-row:4}
+}
+/* stats */
+.stats{display:grid;gap:28px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:0}
+.stats>div{border-top:1px solid var(--line);padding-top:16px}
+.stats dt{font:800 clamp(30px,3.4vw,42px)/1.05 var(--head);color:var(--link);letter-spacing:-.02em}
+.stats dd{margin:10px 0 0}.stats small{display:block;margin-top:6px}
+/* cta band */
+.cta{background:var(--btn);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.cta h2{margin-bottom:.25em}.cta p{margin:0;color:#e6f2fb}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 28px;margin:28px 0 0}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts dt{font-size:14px;color:var(--muted)}.facts dd{margin:2px 0 0;font-weight:700}
+/* grading */
+.grades{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.grades li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;align-items:start}
+.grades .pill{justify-self:start}
+@media(max-width:520px){.grades li{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;color:var(--muted);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.homes td:last-child{white-space:nowrap}
+.life td{font-size:15px;padding:10px 12px;border:2px solid var(--bg);border-radius:10px}
+.life th[scope=row]{white-space:nowrap;padding-right:16px}
+.life .y{background:var(--ok-bg)}.life .p{background:var(--warn-bg)}.life .n{background:var(--bad-bg)}.life .x{color:var(--muted)}
+.life td:first-child{font-weight:400;white-space:normal}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--muted);max-width:46rem}
+.split{display:grid;gap:clamp(28px,4vw,56px)}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.grid2.mid{align-items:center}}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+/* new customer */
+.start{display:grid;gap:clamp(28px,4vw,56px)}
+@media(min-width:900px){.start{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.big{font-size:19px;min-height:60px;padding:16px 28px}
+.formlink{font-size:14px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.qr-card{display:flex;gap:20px;align-items:center;margin-top:30px;max-width:30rem}
+.qr{width:132px;height:132px;flex:none;border-radius:6px}
+.qr-card p{margin:4px 0 0;color:var(--muted);font-size:15px}
+@media(max-width:600px){.qr-card{display:none}}
+.phone{width:min(300px,100%);margin-inline:auto;border:10px solid #10233a;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -30px rgb(15 42 71/.6)}
+.screen{position:relative;height:430px;overflow:hidden;color:#202124;font-family:Roboto,Arial,sans-serif}
+.screen::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#fff)}
+.gf{border-top:8px solid #0a8acb;padding:14px 16px 10px;border-bottom:1px solid #dadce0}
+.gf b{display:block;font-size:17px;line-height:1.3}.gf span{font-size:13px;color:#5f6368}
+.phone-fig figcaption{text-align:center}
+/* contact */
+.contact-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:14px}
+.contact-list li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center}
+.contact-list b{display:block;font-size:14px;color:var(--muted);font-weight:500}
+.contact-list span{font-weight:700;overflow-wrap:anywhere}
+.alert{margin-top:36px}
+.alert h3{display:flex;gap:10px;align-items:center;color:var(--bad)}
+.alert p:last-child{margin:0}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+label .opt{font-weight:400;color:var(--muted)}
+input,select,textarea{font:16px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--link)}
+.two{display:grid;gap:16px;align-items:end}@media(min-width:600px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.result{background:var(--tint);border-radius:14px;padding:20px}
+.result textarea{min-height:160px;background:var(--card)}
+.result .actions{margin:12px 0 0}
+/* team */
+.team{display:grid;gap:36px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--link);display:grid;place-items:center;font:800 22px/1 var(--head);margin-bottom:12px}
+.role{color:var(--link);font-weight:700;margin:0 0 6px}
+/* footer */
+.foot{background:var(--navy);color:#d7e6f3;padding-block:52px 36px}
+.foot .brand .w1{color:#fff}.foot .small{color:#a9c1d8}.foot :focus-visible{outline-color:#9fd6f7}
+.foot-grid{display:grid;gap:28px 48px;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.foot-grid>:first-child{grid-column:1/-1}
+@media(min-width:900px){.foot-grid{grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(48px,6vw,96px)}.foot-grid>:first-child{grid-column:auto}}
+.foot nav{display:grid;gap:6px}.foot nav a{color:inherit;text-decoration:none;min-height:32px}.foot nav a:hover{text-decoration:underline}
+.foot p{margin:10px 0 0}.foot .base{margin-top:36px}.foot .foot-h{font-weight:700;margin:0 0 6px}.foot a.plain{color:#fff}
+@media(prefers-reduced-motion:no-preference){.view{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th[scope=row]{display:block;border:0;padding:6px 0 4px;font-size:16px}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--muted)}.stack td:empty{display:none}.life td{border-radius:8px;margin:2px 0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+ <symbol id="i-grade" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="m8 9.5 2 2 4-4M8 15.5h8"/></symbol>
+ <symbol id="i-van" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.5V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-flood" viewBox="0 0 24 24"><path d="M4.5 11 12 4.5l7.5 6.5M6.5 9.5v5M17.5 9.5v5"/><path d="M2.5 18.5c1.6-1.3 3.2-1.3 4.8 0s3.2 1.3 4.8 0 3.2-1.3 4.8 0 3.2 1.3 4.8 0"/></symbol>
+ <symbol id="i-record" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-door" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M15 12.5v.01M3.5 21h17"/></symbol>
+ <symbol id="i-airbrick" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 9.5v5M10.3 9.5v5M13.7 9.5v5M17 9.5v5"/></symbol>
+ <symbol id="i-kit" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5h6V8M3 13h18"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+ <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.01"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#home" aria-label="FloodLog home"><span class="mk"><img src="assets/floodlog-mark.webp" alt="" width="215" height="240"></span><span><span class="w1">Flood</span><span class="w2">Log</span></span></a>
+  <nav class="nav" aria-label="Main">
+   <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About us</a><a href="#contact">Contact us</a><a class="cta" href="#new-customer">New customer</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" data-view="home">
+ <div class="hero">
+  <div class="wrap hero-copy">
+   <h1 tabindex="-1">Keep your flood protection working</h1>
+   <p class="lead">FloodLog is an independent aftercare service for homes with flood doors, airbricks and barrier kits. A short check on your phone each year, a visit when something needs fixing, and a record that stays with your home.</p>
+   <div class="actions"><a class="btn light" href="#new-customer">Start your free check</a><a class="btn ghost" href="#services">How it works</a></div>
+   <p class="note">Free for homeowners · about 15 minutes a year</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+   <ellipse class="cl" cx="1094" cy="126" rx="70" ry="20"/><ellipse class="cl" cx="1060" cy="112" rx="36" ry="22"/><ellipse class="cl" cx="1110" cy="108" rx="30" ry="18"/>
+   <path class="far" transform="translate(0 46)" d="M0 500V404h64v-30l52-40 52 40v30h36v-20l46-36 46 36v20h30v-46l60-46 60 46v46h40v-26l50-40 50 40v26h26v96zM1046 500V396h22v-28l52-42 52 42v28h28v104z"/>
+   <rect class="roof" x="926" y="198" width="34" height="80"/><rect class="roof" x="920" y="192" width="46" height="12" rx="2"/>
+   <polygon class="shade" points="1020,300 1046,314 1046,500 1020,500"/>
+   <rect class="house" x="700" y="292" width="320" height="208"/>
+   <path class="courses" d="M700 330h320M700 362h320M700 394h320M700 426h320M700 458h320"/>
+   <rect class="shade" x="700" y="300" width="320" height="10"/>
+   <polygon class="roof" points="674,304 860,184 1046,304"/>
+   <path class="edge" d="M676 303 860 186"/>
+   <rect class="glass" x="740" y="324" width="72" height="60" rx="3"/><path class="bars" d="M776 324v60M740 354h72"/><rect class="shade" x="734" y="384" width="84" height="7" rx="2"/>
+   <rect class="glass" x="908" y="324" width="72" height="60" rx="3"/><path class="bars" d="M944 324v60M908 354h72"/><rect class="shade" x="902" y="384" width="84" height="7" rx="2"/>
+   <rect class="glass" x="730" y="408" width="78" height="58" rx="3"/><path class="bars" d="M769 408v58M730 437h78"/>
+   <rect class="door" x="828" y="388" width="64" height="112"/><rect class="glass" x="840" y="400" width="40" height="22" rx="2"/><circle cx="880" cy="428" r="3.5" fill="#fff"/>
+   <rect class="frame" x="813" y="432" width="9" height="68"/><rect class="frame" x="898" y="432" width="9" height="68"/>
+   <rect class="barrier" x="820" y="438" width="80" height="62" rx="3"/><circle class="frame" cx="834" cy="452" r="3.5"/><circle class="frame" cx="886" cy="452" r="3.5"/>
+   <rect class="frame" x="944" y="448" width="46" height="24" rx="2"/><path d="M953 453v14M962 453v14M971 453v14M980 453v14" stroke="#cfe2f2" stroke-width="3"/>
+   <g transform="translate(918 418)"><circle r="19" fill="#0a8acb" stroke="#fff" stroke-width="3"/><path d="m-8 0 5.5 5.5L8-6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <path class="w2" d="M0 474q40-11 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0V560H0z"/>
+   <path class="w1" d="M0 500q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V560H0z"/>
+   <path class="crest" d="M-20 520q60-12 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0"/>
+  </svg>
+ </div>
+
+ <section class="sec">
+  <div class="wrap grid2 mid">
+   <div>
+    <h2>How FloodLog works</h2>
+    <ol class="steps">
+     <li><span class="ibox"><svg class="ico"><use href="#i-phone"/></svg></span><div><h3>A yearly check on your phone</h3><p>Once a year we send you a link. Answer short questions and photograph your flood door, airbrick and barrier kit. It takes about 15 minutes.</p></div></li>
+     <li><span class="ibox"><svg class="ico"><use href="#i-grade"/></svg></span><div><h3>Clear grades</h3><p>Published rules mark each item Working, Needs attention or Failed. Your home takes its worst grade, so nothing slips through.</p></div></li>
+     <li><span class="ibox"><svg class="ico"><use href="#i-van"/></svg></span><div><h3>Visits when they're needed</h3><p>Anything that isn't Working gets a crew visit. If a flood affects your home, we arrange an inspection.</p></div></li>
+     <li><span class="ibox"><svg class="ico"><use href="#i-record"/></svg></span><div><h3>A record that stays with your home</h3><p>Every check, repair and visit is added to your home's FloodLog record, which stays with the property if you sell.</p></div></li>
+    </ol>
+    <p style="margin-top:26px"><a href="#services">See the full service</a></p>
+   </div>
+   <figure class="logbook">
+    <div class="lb-head"><img src="assets/floodlog-mark.webp" alt="" width="215" height="240"><div><b>FloodLog record</b><span>FL-0002 · flood door, airbrick, barrier kit</span></div></div>
+    <ol class="lb">
+     <li><span class="when">Year 1</span><div><b>Annual check</b><p>All three measures in good order</p></div><span class="pill ok">Working</span></li>
+     <li><span class="when">Year 2</span><div><b>Annual check</b><p>Barrier kit seals cracked</p></div><span class="pill warn">Needs attention</span></li>
+     <li><span class="when">Year 2</span><div><b>Crew visit</b><p>Kit seals replaced</p></div><span class="pill ok">Working</span></li>
+     <li><span class="when">Year 3</span><div><b>After a flood</b><p>Inspection: protection held</p></div><span class="pill ok">Working</span></li>
+    </ol>
+    <figcaption>Example record. It stays with the property when it's sold.</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section class="sec tint">
+  <div class="wrap">
+   <div style="max-width:46rem">
+    <h2>Flood protection gets fitted, then forgotten</h2>
+    <p>More than 23,000 homes in England had flood protection fitted through public schemes between 2009 and 2021. Once it's installed, the industry Code of Practice makes the homeowner responsible for keeping it working, but names no one to check it, no schedule and no one to pay. Seals perish, parts go missing and owners forget how to fit their barriers. Usually nobody notices until the next flood.</p>
+   </div>
+   <div class="cycle" role="list">
+    <p class="tag">FloodLog steps in here</p>
+    <div class="step" role="listitem"><b>Home floods</b><span>The damage is cleaned up and repaired</span></div>
+    <div class="step" role="listitem"><b>Protection fitted</b><span>Flood door, airbrick covers and barriers installed</span></div>
+    <div class="step" role="listitem"><b>Handed to the owner</b><span>Standard 6: the owner maintains it</span></div>
+    <div class="step gap" role="listitem"><b>Nobody checks</b><span>Seals perish, parts go missing</span></div>
+    <div class="step gap" role="listitem"><b>Next flood</b><span>Protection fails and water gets in again</span></div>
+    <div class="back" aria-hidden="true"></div>
+    <p class="note">Without upkeep the cycle repeats: the same home floods again.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap">
+   <h2>Why upkeep matters</h2>
+   <dl class="stats" style="margin-top:28px">
+    <div><dt>6.3 million</dt><dd>properties in England are at risk of flooding<small>Environment Agency, 2024</small></dd></div>
+    <div><dt>84%</dt><dd>of homes where protection was fitted, deployed and needed were helped in the 2012 floods<small>May et al., 2014 (Defra)</small></dd></div>
+    <div><dt>11 of 18</dt><dd>owners surveyed after the 2022 Bewdley flood didn't know their protection needed maintenance<small>Lee et al., 2025</small></dd></div>
+    <div><dt>36%</dt><dd>of people whose homes flooded screened positive for probable PTSD a year later<small>Waite et al., 2017</small></dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <section class="sec cta">
+  <div class="wrap">
+   <div><h2>Got a FloodLog leaflet?</h2><p>Scan the QR code on it with your phone camera, or start your check here.</p></div>
+   <a class="btn light" href="#new-customer">Start your free check</a>
+  </div>
+ </section>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="view" data-view="services" hidden>
+ <div class="head-band">
+  <div class="wrap">
+   <h1 tabindex="-1">Our maintenance service</h1>
+   <p class="lead">Everything your home's flood protection needs to keep working, built around one short check a year.</p>
+   <dl class="facts">
+    <div><dt>Time</dt><dd>About 15 minutes a year</dd></div>
+    <div><dt>Cost to you</dt><dd>Free</dd></div>
+    <div><dt>Covers</dt><dd>Flood door, airbrick, barrier kit</dd></div>
+    <div><dt>Visits</dt><dd>Whenever something isn't Working</dd></div>
+   </dl>
+  </div>
+ </div>
+
+ <section class="sec">
+  <div class="wrap">
+   <h2>What's included</h2>
+   <div class="cards" style="margin-top:28px">
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-phone"/></svg></span><h3>A guided yearly check</h3><p>We send you a personal link once a year. You photograph each measure and describe what you see, such as "the paper slid out at one point", rather than judging its condition. Every question targets a known way flood protection fails.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-grade"/></svg></span><h3>Published grading</h3><p>Every answer is graded Working, Needs attention or Failed using rules we publish. Your home takes its worst grade, so one good result can't hide a bad one.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-van"/></svg></span><h3>Crew visits</h3><p>A visit is triggered by any Needs attention or Failed grade, by signs of a jammed airbrick mechanism, or by a missed check. Visits are carried out by experienced local flood protection installers working to our checklist.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-flood"/></svg></span><h3>Inspection after a flood</h3><p>If a flood affects your home, we arrange an inspection so your protection is ready for the next one.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-record"/></svg></span><h3>Your FloodLog record</h3><p>Every check, repair and visit is stored with photos in a record linked to your property. It passes to the next owner when you sell.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Fair by design</h3><p>Disagree with a grade? Ask for a free second opinion. We also re-check a random sample of homes that passed.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec tint">
+  <div class="wrap">
+   <h2>What we check</h2>
+   <div class="cards" style="margin-top:28px">
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-door"/></svg></span><h3>Flood door</h3><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg><span>Seal: no cracks, flattening or tears</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Lock: turns fully without force</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Fit: quick paper and coin tests for gaps</span></li></ul></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-airbrick"/></svg></span><h3>Airbrick</h3><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg><span>Openings clear of debris and not painted over</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Casing not warped or cracked</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Mortar around it sound</span></li></ul><p class="small">A jammed float inside a self-closing airbrick can't be seen in a photo, so crew water tests and spot checks back up what photos miss.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-kit"/></svg></span><h3>Barrier kit</h3><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg><span>Every part present</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Seals not perished, torn or cracked</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Stored indoors, dry and easy to reach</span></li></ul></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap split">
+   <div>
+    <h2>How grading works</h2>
+    <ul class="grades" style="margin-top:24px">
+     <li><span class="pill ok">Working</span><div>In good order. No visit; we'll send next year's link.</div></li>
+     <li><span class="pill warn">Needs attention</span><div>Early wear, such as a seal starting to crack. A crew visits to inspect and repair.</div></li>
+     <li><span class="pill bad">Failed</span><div>Would let water in, such as a missing barrier part. A crew visits to repair or replace.</div></li>
+     <li><span class="pill none">No response</span><div>Check not completed. We text a reminder after a week, then arrange a visit.</div></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Worst grade wins: five example homes</h3>
+    <table class="stack homes">
+     <thead><tr><th>Home</th><th>What the check found</th><th>Overall</th><th>Next step</th></tr></thead>
+     <tbody>
+      <tr><td>FL-0001</td><td>Everything in good order</td><td><span class="pill ok">Working</span></td><td>No visit</td></tr>
+      <tr><td>FL-0002</td><td>Gap in the door seal paper test; barrier kit seals cracked</td><td><span class="pill warn">Needs attention</span></td><td>Crew visit</td></tr>
+      <tr><td>FL-0003</td><td>Barrier kit screws missing</td><td><span class="pill bad">Failed</span></td><td>Crew visit</td></tr>
+      <tr><td>FL-0004</td><td>Airbrick painted over</td><td><span class="pill warn">Needs attention</span></td><td>Crew visit</td></tr>
+      <tr><td>FL-0005</td><td>Door seal torn</td><td><span class="pill bad">Failed</span></td><td>Crew visit</td></tr>
+     </tbody>
+    </table>
+    <p class="small" style="margin-top:10px">Illustrative examples.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec tint">
+  <div class="wrap grid2 mid">
+   <div>
+    <h2>Free for homeowners</h2>
+    <p class="lead">Your yearly check, its grades and any crew visits it leads to come at no cost to you.</p>
+    <a class="btn primary" href="#new-customer">Start your free check</a>
+   </div>
+   <div class="card">
+    <p><b>Included at no cost to you</b></p>
+    <ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg><span>Your yearly check and its grades</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>A crew visit whenever something isn't Working</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>An inspection after a flood</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>A free second opinion on any grade</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Your home's FloodLog record</span></li></ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap" style="max-width:min(860px,100% - 2*max(5vw,16px))">
+   <h2>Questions</h2>
+   <details><summary>Do I need to know anything about flood protection?</summary><p>No. You describe what you see and take photos; our rules do the grading.</p></details>
+   <details><summary>What do I need for the check?</summary><p>Your phone, a sheet of paper, a coin and access to your barrier kit. Uploading photos needs a Google account.</p></details>
+   <details><summary>What if I miss my check?</summary><p>We'll text you a reminder after a week. If we still don't hear back, we'll arrange a visit.</p></details>
+   <details><summary>What if I disagree with a grade?</summary><p>Ask for a free second opinion and we'll take another look.</p></details>
+   <details><summary>What happens when I sell my home?</summary><p>Your FloodLog record stays with the property, so the next owner can see its history.</p></details>
+  </div>
+ </section>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" data-view="about" hidden>
+ <div class="head-band">
+  <div class="wrap">
+   <h1 tabindex="-1">About us</h1>
+   <p class="lead">Flood protection only works if someone looks after it. FloodLog makes that easy, so the protection fitted to your home keeps working for years, not just on the day it was installed.</p>
+  </div>
+ </div>
+
+ <section class="sec">
+  <div class="wrap split">
+   <div>
+    <h2>Why we started</h2>
+    <p>Flood doors, airbrick covers and barriers are proven products. What's missing is everything after installation. The Code of Practice for property flood resilience puts the duty on a "nominated person", usually the homeowner, to keep measures working and review them. It doesn't say who checks them, how often, or who pays.</p>
+    <p>Government-funded research recommended a yearly "MOT" for flood protection back in 2014, but we found no sign that it ever became standard practice. FloodLog is that yearly check, made simple.</p>
+   </div>
+   <div>
+    <h3>Who looks after flood protection at each stage</h3>
+    <table class="life stack">
+     <thead><tr><th><span style="position:absolute;left:-9999px">Provision</span></th><th>Installation</th><th>Handover</th><th>Years 1–5</th><th>After a flood</th><th>House sale</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Today</th><td class="y">Installer checks it</td><td class="y">Handover pack</td><td class="n">Left to the owner</td><td class="p">Owner arranges and pays</td><td class="n">Records often lost</td></tr>
+      <tr><th scope="row">With FloodLog</th><td class="x">Not our role</td><td class="p">Record starts</td><td class="y">Yearly check and visits</td><td class="y">Inspection arranged</td><td class="y">Record passes on</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec tint">
+  <div class="wrap">
+   <h2>Our approach</h2>
+   <div class="cards" style="margin-top:28px">
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Independent</h3><p>Grades follow rules we publish, and you can ask for a free second opinion on any of them.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-phone"/></svg></span><h3>Simple for you</h3><p>You describe what you see and take photos. There's nothing to judge and no jargon, and it takes about 15 minutes a year.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-grade"/></svg></span><h3>Built on evidence</h3><p>Every question targets a way flood protection is known to fail, drawing on government research and the industry Code of Practice.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap">
+   <h2>The team</h2>
+   <div class="team" style="margin-top:28px">
+    <div class="card"><div class="avatar" aria-hidden="true">H</div><h3>Hai</h3><p class="role">Technology and product</p><p>Designed the FloodLog check and the rules that grade it.</p></div>
+    <div class="card"><div class="avatar" aria-hidden="true">C</div><h3>Can</h3><p class="role">Research and partnerships</p><p>Leads our research into how flood protection fails, and our work with partners.</p></div>
+    <div class="card"><div class="avatar" aria-hidden="true">J</div><h3>Jamie</h3><p class="role">Commercial</p><p>Leads how we reach homeowners and grow the service.</p></div>
+    <div class="card"><div class="avatar" aria-hidden="true">D</div><h3>Duan</h3><p class="role">Operations</p><p>Runs how checks are reviewed, visits are arranged and data is kept secure.</p></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ================= NEW CUSTOMER ================= -->
+<section class="view" data-view="new-customer" hidden>
+ <section class="sec">
+  <div class="wrap start">
+   <div>
+    <h1 tabindex="-1">Start your FloodLog check</h1>
+    <p class="lead">New to FloodLog? Your first check sets up your home's record. It takes about 15 minutes and works best on your phone, at home.</p>
+    <a class="btn primary big" href="https://forms.gle/Hw4hPtiG5x8H3x3v6" target="_blank" rel="noopener">Open the check form <svg class="ico"><use href="#i-out"/></svg></a>
+    <p class="formlink">Opens in Google Forms: forms.gle/Hw4hPtiG5x8H3x3v6</p>
+    <div class="qr-card">
+     <svg class="qr" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the FloodLog check form"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h4v1h-4zM17 4h3v1h-3zM22 4h2v1h-2zM26 4h3v1h-3zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM15 5h5v1h-5zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM27 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM18 7h4v1h-4zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM15 8h3v1h-3zM20 8h2v1h-2zM25 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h3v1h-3zM18 9h1v1h-1zM21 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h10v1h-10zM24 11h2v1h-2zM28 11h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h2v1h-2zM18 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM30 12h1v1h-1zM32 12h5v1h-5zM4 13h3v1h-3zM9 13h1v1h-1zM11 13h6v1h-6zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h4v1h-4zM35 13h1v1h-1zM4 14h1v1h-1zM6 14h3v1h-3zM10 14h1v1h-1zM12 14h2v1h-2zM15 14h1v1h-1zM17 14h2v1h-2zM21 14h1v1h-1zM25 14h1v1h-1zM30 14h2v1h-2zM34 14h3v1h-3zM6 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM19 15h2v1h-2zM24 15h1v1h-1zM27 15h2v1h-2zM30 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM9 16h2v1h-2zM13 16h1v1h-1zM17 16h3v1h-3zM27 16h5v1h-5zM33 16h1v1h-1zM4 17h4v1h-4zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM30 17h2v1h-2zM36 17h1v1h-1zM5 18h3v1h-3zM10 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM28 18h2v1h-2zM32 18h2v1h-2zM35 18h2v1h-2zM4 19h2v1h-2zM7 19h3v1h-3zM11 19h2v1h-2zM14 19h2v1h-2zM17 19h2v1h-2zM22 19h2v1h-2zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h4v1h-4zM35 19h1v1h-1zM6 20h2v1h-2zM10 20h2v1h-2zM15 20h1v1h-1zM17 20h3v1h-3zM25 20h1v1h-1zM28 20h3v1h-3zM33 20h1v1h-1zM4 21h2v1h-2zM8 21h2v1h-2zM11 21h2v1h-2zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h2v1h-2zM28 21h4v1h-4zM35 21h2v1h-2zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM16 22h3v1h-3zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM34 22h3v1h-3zM7 23h3v1h-3zM11 23h2v1h-2zM16 23h2v1h-2zM19 23h2v1h-2zM22 23h2v1h-2zM25 23h2v1h-2zM29 23h1v1h-1zM31 23h2v1h-2zM35 23h1v1h-1zM4 24h4v1h-4zM10 24h2v1h-2zM14 24h3v1h-3zM18 24h2v1h-2zM21 24h1v1h-1zM23 24h2v1h-2zM26 24h1v1h-1zM30 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM6 25h1v1h-1zM8 25h2v1h-2zM13 25h1v1h-1zM15 25h3v1h-3zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h1v1h-1zM30 25h1v1h-1zM35 25h2v1h-2zM4 26h1v1h-1zM6 26h2v1h-2zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h4v1h-4zM20 26h5v1h-5zM28 26h3v1h-3zM32 26h5v1h-5zM5 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM15 27h2v1h-2zM18 27h2v1h-2zM21 27h1v1h-1zM24 27h2v1h-2zM28 27h5v1h-5zM36 27h1v1h-1zM4 28h4v1h-4zM9 28h3v1h-3zM15 28h1v1h-1zM17 28h3v1h-3zM22 28h4v1h-4zM28 28h6v1h-6zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM18 29h2v1h-2zM23 29h2v1h-2zM28 29h1v1h-1zM32 29h2v1h-2zM36 29h1v1h-1zM4 30h7v1h-7zM12 30h2v1h-2zM16 30h2v1h-2zM19 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h2v1h-2zM18 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h1v1h-1zM22 32h2v1h-2zM28 32h6v1h-6zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM13 33h1v1h-1zM15 33h2v1h-2zM20 33h1v1h-1zM22 33h2v1h-2zM25 33h1v1h-1zM28 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM17 34h3v1h-3zM21 34h2v1h-2zM27 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM15 35h2v1h-2zM18 35h1v1h-1zM22 35h2v1h-2zM25 35h2v1h-2zM28 35h2v1h-2zM32 35h2v1h-2zM35 35h1v1h-1zM4 36h7v1h-7zM15 36h4v1h-4zM22 36h1v1h-1zM24 36h6v1h-6zM32 36h2v1h-2zM35 36h2v1h-2z"/></svg>
+     <div><b>On a computer?</b><p>Scan this with your phone camera to open the form there. It's the same code as on our leaflet.</p></div>
+    </div>
+    <h2 style="margin-top:40px">Before you start</h2>
+    <ul class="ticks">
+     <li><svg class="ico"><use href="#i-check"/></svg><span>Your phone, to take photos</span></li>
+     <li><svg class="ico"><use href="#i-check"/></svg><span>A sheet of paper and a coin, for two quick gap tests</span></li>
+     <li><svg class="ico"><use href="#i-check"/></svg><span>Access to your barrier kit</span></li>
+     <li><svg class="ico"><use href="#i-check"/></svg><span>Your FloodLog reference, printed on your leaflet. No reference yet? Type NEW.</span></li>
+     <li><svg class="ico"><use href="#i-check"/></svg><span>A Google account, which the form needs for photo uploads</span></li>
+    </ul>
+   </div>
+   <figure class="phone-fig">
+    <div class="phone"><div class="screen">
+     <div class="gf"><b>Floodlog: Annual Flood Protection Check</b><span>Front door</span></div>
+     <img src="assets/form-questions.webp" alt="Form questions: a photo of the door seal, the seal's condition, and whether the lock turns fully" width="720" height="728">
+    </div></div>
+    <figcaption>A preview of the front door questions</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section class="sec tint">
+  <div class="wrap">
+   <h2>What happens next</h2>
+   <div class="cards" style="margin-top:28px">
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-grade"/></svg></span><h3>We review your answers</h3><p>Our rules grade each item and flag anything that needs a closer look.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-van"/></svg></span><h3>We fix what needs fixing</h3><p>If anything needs attention, we'll get in touch to arrange a crew visit.</p></div>
+    <div class="card"><span class="ibox"><svg class="ico"><use href="#i-record"/></svg></span><h3>Your record starts</h3><p>Your check becomes the first entry in your home's FloodLog record. We'll send next year's link when it's due.</p></div>
+   </div>
+   <p class="small" style="margin-top:28px;max-width:46rem">The form runs on Google Forms. Uploading photos needs a Google account, and Google records that account's name, email address and photo with your response. Questions first? <a href="#contact">Contact us</a>.</p>
+  </div>
+ </section>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" data-view="contact" hidden>
+ <div class="head-band">
+  <div class="wrap">
+   <h1 tabindex="-1">Contact us</h1>
+   <p class="lead">Questions about your check, a grade or a visit? Get in touch.</p>
+  </div>
+ </div>
+ <section class="sec">
+  <div class="wrap grid2">
+   <div>
+    <ul class="contact-list">
+     <li><span class="ibox"><svg class="ico"><use href="#i-mail"/></svg></span><div><b>Email</b><span><a href="mailto:hello@floodlog.co.uk">hello@floodlog.co.uk</a></span></div><button class="btn ghost small" type="button" data-copy="hello@floodlog.co.uk">Copy</button></li>
+     <li><span class="ibox"><svg class="ico"><use href="#i-call"/></svg></span><div><b>Phone</b><span><a href="tel:+448081570418">0808 157 0418</a></span></div><button class="btn ghost small" type="button" data-copy="0808 157 0418">Copy</button></li>
+     <li><span class="ibox"><svg class="ico"><use href="#i-pin"/></svg></span><div><b>Based in</b><span>Exeter, Devon</span></div></li>
+    </ul>
+    <div class="alert">
+     <h3><svg class="ico"><use href="#i-alert"/></svg>In a flood emergency</h3>
+     <p>If there's a risk to life, call 999. For flood warnings and advice, call Floodline on 0345 988 1188 (24 hours) or <a href="https://www.gov.uk/sign-up-for-flood-warnings">sign up for free flood warnings</a>. FloodLog is a maintenance service and can't respond to emergencies.</p>
+    </div>
+    <div class="card" style="margin-top:36px">
+     <h3>Installers and councils</h3>
+     <p>Want to work with us? Email us with "Partnership" in the subject line.</p>
+    </div>
+   </div>
+   <div>
+    <h2>Send us a message</h2>
+    <form id="msg" data-to="hello@floodlog.co.uk" novalidate>
+     <div class="two">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+     </div>
+     <div class="two">
+      <label>I am<select name="who"><option>A FloodLog homeowner</option><option>A homeowner thinking of joining</option><option>An installer or council</option><option>Something else</option></select></label>
+      <label>FloodLog reference<input name="ref" autocomplete="off" placeholder="Optional, e.g. FL-0002"></label>
+     </div>
+     <label>Message<textarea name="message" required></textarea></label>
+     <div><button class="btn primary" type="submit">Write my email</button></div>
+     <p class="small" style="margin:0">This prepares an email for you to send from your own email app.</p>
+    </form>
+    <div class="result" id="result" hidden>
+     <h3 id="result-title" tabindex="-1">Your email is ready to send</h3>
+     <p>Open it in your email app, or copy it and send it to <b>hello@floodlog.co.uk</b>.</p>
+     <label>Your message<textarea id="result-text" readonly></textarea></label>
+     <div class="actions"><a class="btn primary" id="result-open" href="#">Open in email app</a><button class="btn ghost" type="button" id="result-copy">Copy message</button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div><a class="brand" href="#home" aria-label="FloodLog home"><span class="mk"><img src="assets/floodlog-mark.webp" alt="" width="215" height="240"></span><span><span class="w1">Flood</span><span class="w2">Log</span></span></a><p>Independent aftercare for property flood resilience.</p></div>
+   <nav aria-label="Footer"><a href="#services">Services</a><a href="#about">About us</a><a href="#new-customer">New customer</a><a href="#contact">Contact us</a></nav>
+   <div><p class="foot-h">Contact</p><p style="margin:0"><a class="plain" href="mailto:hello@floodlog.co.uk">hello@floodlog.co.uk</a><br><a class="plain" href="tel:+448081570418">0808 157 0418</a></p><p class="small">In a flood emergency, call 999.<br>Flood warnings: Floodline 0345 988 1188.</p></div>
+  </div>
+  <p class="small base">© 2026 FloodLog</p>
+ </div>
+</footer>
+
+<script>
+{
+ const views=[...document.querySelectorAll('.view')];
+ const names=views.map(v=>v.dataset.view);
+ const titles={home:'FloodLog','services':'Services · FloodLog','about':'About us · FloodLog','new-customer':'New customer · FloodLog','contact':'Contact us · FloodLog'};
+ const route=first=>{
+  const h=location.hash.slice(1);
+  const name=names.includes(h)?h:'home';
+  for(const v of views)v.hidden=v.dataset.view!==name;
+  for(const a of document.querySelectorAll('.nav a')){if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  document.title=titles[name];
+  if(!first){window.scrollTo(0,0);const t=document.querySelector('[data-view="'+name+'"] h1');if(t)t.focus({preventScroll:true})}
+ };
+ addEventListener('hashchange',()=>route(false));
+ route(true);
+
+ const copy=async(text,btn,label)=>{
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}
+  catch(e){btn.textContent='Copy blocked: select the text instead'}
+  setTimeout(()=>{btn.textContent=label},2500);
+ };
+ for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>copy(b.dataset.copy,b,'Copy'));
+
+ const form=document.getElementById('msg');
+ const result=document.getElementById('result');
+ const text=document.getElementById('result-text');
+ const open=document.getElementById('result-open');
+ const copyBtn=document.getElementById('result-copy');
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  const d=new FormData(form);
+  const get=k=>String(d.get(k)||'').trim();
+  const to=form.dataset.to;
+  const subject='FloodLog enquiry from '+get('name');
+  const lines=['Name: '+get('name'),'Email: '+get('email'),'I am: '+get('who')];
+  if(get('ref'))lines.push('FloodLog reference: '+get('ref'));
+  lines.push('',get('message'));
+  const body=lines.join('\n');
+  text.value='To: '+to+'\nSubject: '+subject+'\n\n'+body;
+  open.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  result.hidden=false;
+  document.getElementById('result-title').focus();
+ });
+ copyBtn.addEventListener('click',()=>copy(text.value,copyBtn,'Copy message'));
+}
+</script>
+</body>
+</html>
